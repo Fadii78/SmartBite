@@ -392,7 +392,7 @@ const HomePage = () => {
             <div>
               <h3 className="font-bold text-charcoal-900">SmartBite Kitchen</h3>
               <p className="text-sm text-stone-600 mt-1">
-                100 Culinary Plaza, New York, NY 10013
+                100 Culinary Plaza, Kohat, Khyber Pakhtunkhwa, Pakistan
               </p>
               <p className="text-xs text-stone-500 mt-1">Open Daily: 10:00 AM – 11:00 PM</p>
             </div>
@@ -417,8 +417,8 @@ const HomePage = () => {
             </div>
             <div>
               <h3 className="font-bold text-charcoal-900">Guest Support</h3>
-              <p className="text-sm text-stone-600 mt-1">+1 (555) 234-5678</p>
-              <p className="text-xs text-stone-500 mt-1">hello@smartbite.com</p>
+              <p className="text-sm text-stone-600 mt-1">0345 5133020</p>
+              <p className="text-xs text-stone-500 mt-1">fahadullah.dev@gmail.com</p>
             </div>
           </div>
         </div>
