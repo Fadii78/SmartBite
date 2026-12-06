@@ -22,11 +22,19 @@ app.use(
   })
 );
 
-const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:3000')
-  .split(',')
-  .map((o) => o.trim())
-  .filter(Boolean);
+// const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:3000')
+//   .split(',')
+//   .map((o) => o.trim())
+//   .filter(Boolean);
 
+const allowedOrigins = [
+  ...(process.env.CLIENT_URL || '')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean),
+  'https://smartbite-frontend-kappa.vercel.app',
+  'http://localhost:3000',
+];
   // new
 console.log('CLIENT_URL:', process.env.CLIENT_URL);
 console.log('Allowed Origins:', allowedOrigins);
@@ -43,23 +51,38 @@ console.log('Allowed Origins:', allowedOrigins);
 //   })
 // );
 
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      console.log('Incoming Origin:', origin);
-      console.log('Allowed Origins:', allowedOrigins);
+// app.use(
+//   cors({
+//     origin: (origin, callback) => {
+//       console.log('Incoming Origin:', origin);
+//       console.log('Allowed Origins:', allowedOrigins);
 
-      if (!origin || allowedOrigins.includes(origin)) {
-        return callback(null, true);
-      }
+//       if (!origin || allowedOrigins.includes(origin)) {
+//         return callback(null, true);
+//       }
 
-      return callback(null, false);
-    },
-    credentials: true,
-  })
-);
+//       return callback(null, false);
+//     },
+//     credentials: true,
+//   })
+// );
 
 
+const corsOptions = {
+  origin: (origin, callback) => {
+    console.log('Incoming Origin:', origin);
+
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+
+    return callback(new Error('Not allowed by CORS'));
+  },
+  credentials: true,
+};
+
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 
 // General API rate limiter
 const apiLimiter = rateLimit({
