@@ -1,13 +1,17 @@
 
 const app = require('../app');
 const connectDB = require('../config/db');
+const createAdmin = require('../utils/createAdmin');
 
 let dbConnectionPromise;
 
 const handler = async (req, res) => {
   try {
     if (!dbConnectionPromise) {
-      dbConnectionPromise = connectDB().catch((error) => {
+      dbConnectionPromise = (async () => {
+        await connectDB();
+        await createAdmin();
+      })().catch((error) => {
         dbConnectionPromise = null;
         throw error;
       });
